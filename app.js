@@ -15,7 +15,6 @@ const maxOfTwoNumbers = (x, y) => {
     return y;
   }
 }
-
 console.log('Exercise 1 Result:', maxOfTwoNumbers(3, 9));
 
 /*
@@ -29,9 +28,14 @@ Example: isAdult(21) should return 'Adult'.
 Complete the exercise in the space below:
 */
 
-
-
-console.log('Exercise 2 Result:', isAdult(21));
+const isAdult = (age) => {
+    if (age >= 18) {
+        return("Adult");
+    }else {
+        return("Minor");
+    }
+}
+console.log('Exercise 2 Result:', isAdult(13));
 
 /*
 Exercise 3: isCharAVowel()
@@ -46,9 +50,15 @@ Example: isCharAVowel('a') should return true.
 Complete the exercise in the space below:
 */
 
+const isCharAVowel = (char) => {
+     if (char === "a" || char === "e" || char === "i" || char === "o" || char === "u")
+        return ("true");
+    else {
+        return("false");
+    }
+}
 
-
-console.log('Exercise 3 Result:', isCharAVowel("a"));
+console.log('Exercise 3 Result:', isCharAVowel("i"));
 
 /*
 Exercise 4: generateEmail()
@@ -62,7 +72,9 @@ should return 'johnsmith@example.com'.
 Complete the exercise in the space below:
 */
 
-
+const generateEmail = (name, domain) => {
+    return `${name}@${domain}`;
+}
 
 console.log('Exercise 4 Result:', generateEmail("johnsmith", "example.com"));
 
@@ -78,7 +90,9 @@ Example: greetUser('Sam', 'morning') should return "Good morning, Sam!"
 Complete the exercise in the space below:
 */
 
-
+const greetUser = (name, timeOfDay) => {
+    return (`Good ${timeOfDay}, ${name}!`)
+}
 
 console.log('Exercise 5 Result:', greetUser("Sam", "morning"));
 
@@ -93,7 +107,15 @@ Example: maxOfThree(17, 4, 9) should return 17.
 Complete the exercise in the space below:
 */
 
-
+const maxOfThree = (num1, num2, num3) => {
+    if (num1 > num2 || num1 > num3) {
+        return num1;
+    }else if (num2 > num1 || num2 > num3) {
+        return num2;
+    }else {
+        return num3;
+    }
+}
 
 console.log('Exercise 6 Result:', maxOfThree(5, 10, 8));
 
@@ -109,9 +131,12 @@ Example: calculateTip(50, 20) should return 10.
 Complete the exercise in the space below:
 */
 
+const calculateTip = (billAmount, tipPercentage) => {
+    const tipDue = billAmount * (tipPercentage /100);
+    return tipDue;
+}
 
-
-console.log('Exercise 7 Result:', calculateTip(50, 20));
+console.log('Exercise 7 Result:', calculateTip(30, 20));
 
 /*
 Exercise 8: convertTemperature()
@@ -127,9 +152,17 @@ Example: convertTemperature(32, 'F') should return 0 (Celsius).
 Complete the exercise in the space below:
 */
 
+const convertTemperature = (temperature, scale) => {
+    if (scale === `C`) {
+        newTemp = ((temperature * 1.8) + 32)
+        return (`${newTemp} (Fahrenheit)`)
+    }else {
+       newTemp = ((temperature - 32) / 1.8)
+      return (`${newTemp} (Celsius)`)
+    }
+}
 
-
-console.log('Exercise 8 Result:', convertTemperature(32, "C"));
+console.log('Exercise 8 Result:', convertTemperature(32, "F"));
 
 /*
 Exercise 9: basicCalculator()
@@ -147,6 +180,17 @@ Example: basicCalculator(10, 5, 'subtract') should return 5.
 Complete the exercise in the space below:
 */
 
+const basicCalculator = (num1, num2, dataType) => {
+    switch (dataType) {
+        case "add":
+           return  num1 + num2;
+         case "subtract":
+           return  num1 - num2;
+        case "multiply":
+           return num1 * num2;
+        case "divide":
+           return num1 / num2
+    }
+}
 
-
-console.log('Exercise 9 Result:', basicCalculator(10, 5, "subtract"));
+console.log('Exercise 9 Result:', basicCalculator(10, 5, "multiply"));
